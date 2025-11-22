@@ -1,10 +1,10 @@
 "use client";
+
 import { Clock, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 type JobCardProp = {
-  id: string;
   timePosted: string;
   tags: string[];
   companyLogoUrl: string;
@@ -13,6 +13,7 @@ type JobCardProp = {
   salaryRange: string;
   isRemote: boolean;
   jobType: string;
+  documentId: string;
 };
 
 export const JobCard = ({
@@ -24,13 +25,14 @@ export const JobCard = ({
   salaryRange,
   isRemote,
   jobType,
+  documentId,
 }: JobCardProp) => {
   return (
     <Link
-      className="mx-auto mt-4 flex w-full max-w-5xl cursor-pointer flex-col
+      className="mx-auto flex w-full max-w-5xl cursor-pointer flex-col
   gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-md
   transition-all ease-in-out hover:border-blue-500"
-      href="/jobs/123"
+      href={`/jobs/${documentId}`}
     >
       <div className="flex items-start justify-between">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -38,12 +40,12 @@ export const JobCard = ({
             {timePosted}
           </span>
           <div className="flex flex-wrap gap-2">
-            {tags?.map((tag) => {
+            {tags?.map((tag, index) => {
               return (
                 <span
                   className="rounded-full bg-purple-100 px-2.5 py-0.5 font-semibold
               text-purple-700 text-xs"
-                  key={tag}
+                  key={tag || index}
                 >
                   {tag}
                 </span>
@@ -64,17 +66,14 @@ export const JobCard = ({
               alt={`${companyName} logo`}
               className="h-full w-full object-cover"
               height={56}
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.src =
-                  "https://placehold.co/56x56/0047AB/FFFFFF/?text=Logo";
-              }}
               src={companyLogoUrl}
               unoptimized
               width={56}
             />
           ) : (
-            <span className="font-bold text-white text-xl">M</span>
+            <span className="font-bold text-white text-xl">
+              {companyName.charAt(0)}
+            </span>
           )}
         </div>
         <div className="grow">
@@ -94,9 +93,9 @@ export const JobCard = ({
           </div>
         )}
         <div className="flex items-center gap-1">
-            <Clock className="h-4 w-4 text-gray-500" /> 
-            <span>{jobType}</span>
-          </div>
+          <Clock className="h-4 w-4 text-gray-500" />
+          <span>{jobType}</span>
+        </div>
       </div>
     </Link>
   );

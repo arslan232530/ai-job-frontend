@@ -11,43 +11,88 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
 } from "./ui/dropdown-menu";
+import { JobFilters } from "@/app/types/job";
 
-type JobType = "Full-time" | "Part-time" | "Contract" | null;
-type WorkplaceType = "Remote" | "Hybrid" | "On-site" | null;
-type SenorityLevel =
-  | "Entry Level"
-  | "Mid Level"
-  | "Senior"
-  | "Manager"
-  | "Director"
-  | "Executive"
-  | null;
-export const JobSearch = () => {
+// type JobType = "Full-time" | "Part-time" | "Contract" | null;
+// type WorkplaceType = "Remote" | "Hybrid" | "On-site" | null;
+// type SenorityLevel =
+//   | "Entry Level"
+//   | "Mid Level"
+//   | "Senior"
+//   | "Manager"
+//   | "Director"
+//   | "Executive"
+//   | null;
+
+type JobSearchProp = {
+  onChangeFilters: (filters: JobFilters) => void;
+};
+
+export const JobSearch = ({ onChangeFilters }: JobSearchProp) => {
   const [jobTitle, setJobTitle] = useState<string>("");
-  const [selectedJobType, setSelectedJobType] = useState<JobType>(null);
+  const [selectedJobType, setSelectedJobType] =
+    useState<JobFilters["jobType"]>(null);
   const [selectedJobWorkPlace, setSelectedJobWorkPlace] =
-    useState<WorkplaceType>(null);
-  const [selectedSenority, setSelectedSenority] = useState<SenorityLevel>(null);
+    useState<JobFilters["workPlace"]>(null);
+  const [selectedSenority, setSelectedSenority] =
+    useState<JobFilters["seniority"]>(null);
 
   const handleJobTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setJobTitle(e.target.value);
   };
 
-  const handleSearch = () => {};
+  const updateFilters = (newFilters?: Partial<JobFilters>) => {
+    const filters: JobFilters = {
+      search: newFilters?.search ?? jobTitle,
+      jobType: newFilters?.jobType ?? selectedJobType,
+      workPlace: newFilters?.workPlace ?? selectedJobWorkPlace,
+      seniority: newFilters?.seniority ?? selectedSenority,
+    };
+    onChangeFilters(filters);
+  };
+
+  const handleSearch = () => {
+    updateFilters({ search: jobTitle });
+  };
+
+  // Reset everything
+  const clearAll = () => {
+    setJobTitle("");
+    setSelectedJobType(null);
+    setSelectedJobWorkPlace(null);
+    setSelectedSenority(null);
+    onChangeFilters({
+      search: "",
+      jobType: null,
+      workPlace: null,
+      seniority: null,
+    });
+  };
+
+  const activeFilters = [
+    jobTitle ? { label: `Title: ${jobTitle}`, key: "search" } : null,
+    selectedJobType
+      ? { label: `Type: ${selectedJobType}`, key: "jobType" }
+      : null,
+    selectedJobWorkPlace
+      ? { label: `Workplace: ${selectedJobWorkPlace}`, key: "workPlace" }
+      : null,
+    selectedSenority
+      ? { label: `Seniority:${selectedSenority}`, key: "seniority" }
+      : null,
+  ].filter(Boolean) as { label: string; key: keyof JobFilters }[];
 
   return (
     <div className="flex items-center justify-center py-4">
-      <div
+      <div suppressHydrationWarning
         className="w-full py-4 max-w-5xl rounded-2xl border border-gray-200
     bg-white p-2 shadow-sm transition-all ease-in-out hover:border-blue-500"
       >
-        <div className="rounded-2xl bg[#F8FAFC] p-6 md:p-8">
+        <div className="rounded-2xl bg-[#F8FAFC] p-6 md:p-8">
           {/* Main Search Bar Item */}
-          <div
-            className="mb-6 flex items-center space-x-2 rounded-full border 
-          border-gray-200 bg-white p-1 shadow-sm transition-all duration-200 
-          ease-in-out focus-within:border-blue-500 focus-within:ring-1 
-          focus-within:ring-blue-500"
+          <div suppressHydrationWarning
+            className="mb-6 flex items-center space-x-2 rounded-full border border-gray-200 bg-white p-1 shadow-sm 
+          transition-all duration-200 ease-in-out focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500"
           >
             <Input
               className="grow rounded-full border-none px-4 py-3 text-lg
@@ -91,21 +136,17 @@ export const JobSearch = () => {
               <DropdownMenuContent className="w-48">
                 <DropdownMenuLabel>Job Type</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setSelectedJobType("Full-time")}
-                >
-                  Full Time
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedJobType("Part-time")}
-                >
-                  Part Time
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedJobType("Contract")}
-                >
-                  Contract
-                </DropdownMenuItem>
+                {["Full-time", "Part-time", "Contract"].map((type) => (
+                  <DropdownMenuItem
+                    key={type}
+                    onClick={() => {
+                      updateFilters({ jobType: type });
+                      setSelectedJobType(type);
+                    }}
+                  >
+                    {type}
+                  </DropdownMenuItem>
+                ))}
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -126,21 +167,17 @@ export const JobSearch = () => {
               <DropdownMenuContent className="w-48">
                 <DropdownMenuLabel>Work Place</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setSelectedJobWorkPlace("Remote")}
-                >
-                  Remote
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedJobWorkPlace("Hybrid")}
-                >
-                  Hybrid
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedJobWorkPlace("On-site")}
-                >
-                  On-Site
-                </DropdownMenuItem>
+                {["Remote", "Hybrid", "On-site"].map((type) => (
+                  <DropdownMenuItem
+                    key={type}
+                    onClick={() => {
+                      updateFilters({ workPlace: type });
+                      setSelectedJobWorkPlace(type);
+                    }}
+                  >
+                    {type}
+                  </DropdownMenuItem>
+                ))}
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -161,37 +198,59 @@ export const JobSearch = () => {
               <DropdownMenuContent className="w-48">
                 <DropdownMenuLabel>Senority Level</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setSelectedSenority("Entry Level")}
-                >
-                  Entry Level
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedSenority("Mid Level")}
-                >
-                  Mid Level
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setSelectedSenority("Senior")}>
-                  Senior
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedSenority("Manager")}
-                >
-                  Manager
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedSenority("Director")}
-                >
-                  Director
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setSelectedSenority("Executive")}
-                >
-                  Executive
-                </DropdownMenuItem>
+                {[
+                  "Entry Level",
+                  "Mid Level",
+                  "Senior",
+                  "Manager",
+                  "Director",
+                  "Executive",
+                ].map((type) => (
+                  <DropdownMenuItem
+                    key={type}
+                    onClick={() => {
+                      updateFilters({ seniority: type });
+                      setSelectedSenority(type);
+                    }}
+                  >
+                    {type}
+                  </DropdownMenuItem>
+                ))}
               </DropdownMenuContent>
             </DropdownMenu>
+
+            {/* Clear All Button*/}
+
+            {(jobTitle ||
+              selectedJobType ||
+              selectedJobWorkPlace ||
+              selectedSenority) && (
+              <Button
+                className="rounded-full border-red-300 text-red-600 
+                hover:bg-red-50"
+                variant={"outline"}
+                onClick={() => {
+                  clearAll();
+                }}
+              >
+                Clear All
+              </Button>
+            )}
           </div>
+          {/* active filters */}
+          {activeFilters.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {activeFilters.map((filter) => (
+                <span
+                  key={filter.key}
+                  className="flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1
+                text-blue-700 text-sm"
+                >
+                  {filter.label}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
