@@ -20,7 +20,7 @@ const Home = () => {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useJobs(filters);
 
-  const jobs = data?.pages?.flatMap((page) => page.data);
+    const jobs = (data?.pages as any)?.flatMap((page: any) => page.data) ?? [];
 
   return (
     <div className="px-4 lg:px-0">
