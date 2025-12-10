@@ -117,7 +117,7 @@ function ProfileForm({ jobDocId }: any) {
         }
       );
 
-      setResumeId(uploadRes.data[0]?.id);
+      setResumeId((uploadRes as any).data[0]?.id);
       toast.success('Resume uploaded successfully!');
     } catch (error) {
       console.error(error);
