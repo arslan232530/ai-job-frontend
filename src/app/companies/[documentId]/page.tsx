@@ -38,7 +38,7 @@ const CompanyPage = () => {
     return <p className="mx-auto max-w-xl px-4 py-8">Error loading Jobs</p>;
   }
 
-  const company = data?.data as Company;
+  const company = (data as any)?.data as Company;
 
   console.log({ company });
 
