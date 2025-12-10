@@ -22,9 +22,9 @@ export const Navbar = () => {
           className="flex items-center space-x-1 font-medium text-xl"
           href="/"
         >
-          <span className="font-bold text-black">Hireloom</span>
+          <span className="font-bold text-black">JobSense Ai</span>
           <span className="text-black">|</span>
-          <span className="text-black">Timeless hiring</span>
+          <span className="text-black">Instant Hiring Intelligence</span>
         </Link>
 
         {/* Right Side: Jobs & Me */}

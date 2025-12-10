@@ -6,7 +6,7 @@ export function useJobs(filters: JobFilters) {
     return useInfiniteQuery({
         queryKey: ['jobs', filters],
         queryFn: ({ pageParam = 1 }) => fetchJobs({ page: pageParam, pageSize: 2, filters }),
-        getNextPageParam: (lastPage:any) => {
+        getNextPageParam: (lastPage: any) => {
             const { page, pageCount } = lastPage.meta.pagination;
             if (page < pageCount) {
                 return page + 1;

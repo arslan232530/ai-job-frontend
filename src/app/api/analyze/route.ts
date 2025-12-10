@@ -20,7 +20,7 @@ export async function POST(req: Request) {
 
     try {
         const completion = await openai.chat.completions.create({
-            model: "meta-llama/llama-4-maverick:free", // Switched to free Llama model
+            model: "mistralai/devstral-2512:free", // Switched to free Llama model
             messages: [
                 {
                     role: "system",
