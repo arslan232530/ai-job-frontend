@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "https://ai-job-backend-fghs.onrender.com/",
+        hostname: "https://ai-job-backend-fghs.onrender.com",
         pathname: "/**",
       },
       {
@@ -27,12 +27,12 @@ const nextConfig: NextConfig = {
       }, 
       {
         protocol: "https",
-        hostname: "https://ai-job-backend-fghs.onrender.com/",
+        hostname: "https://ai-job-backend-fghs.onrender.com",
         pathname: "/**",
       },
        {
         protocol: "https",
-        hostname: "https://ai-job-backend-fghs.onrender.com/",
+        hostname: "https://ai-job-backend-fghs.onrender.com",
         pathname: "/uploads/**",
       },
 
