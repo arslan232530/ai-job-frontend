@@ -38,7 +38,7 @@ const JobDetails = () => {
     return <p className="mx-auto max-w-7xl px-4 py-8">Error loading job.</p>;
   }
 
-  const job = data?.data as Job;
+  const job = (data as any)?.data as Job;
 
   const exampleJobDetails = {
     documentId: job?.documentId,
@@ -66,7 +66,7 @@ const JobDetails = () => {
       publishedDate: moment(job?.createdAt).format("MMM D, YYYY"),
       companyWebsite: job?.company?.companyWebsite,
     },
-    jobApplication: jobApplication?.data?.[0],
+    jobApplication: (jobApplication as any)?.data?.[0],
   };
 
   return <JobDetailsPage {...exampleJobDetails} />;

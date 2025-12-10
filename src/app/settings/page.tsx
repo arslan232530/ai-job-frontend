@@ -63,8 +63,8 @@ export default function SettingsPage() {
         }
       );
 
-      setResumeId(uploadRes.data[0]?.id);
-      setFullResume(uploadRes.data[0]);
+      setResumeId((uploadRes as any).data[0]?.id);
+      setFullResume((uploadRes as any).data[0]);
       toast.success("Resume uploaded successfully!");
     } catch (error) {
       console.error(error);

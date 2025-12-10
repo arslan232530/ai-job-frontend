@@ -65,7 +65,7 @@ export default function Signup() {
         }
       );
 
-      setResumeId(uploadRes.data[0]?.id);
+      setResumeId((uploadRes as any).data[0]?.id);
       toast.success("Resume uploaded successfully!");
     } catch (error) {
       console.error(error);
@@ -89,7 +89,7 @@ export default function Signup() {
         }
       );
 
-      const { jwt, user } = res.data;
+      const { jwt, user } = (res.data as any);
 
       // Step 2: Create user_detail linked to the user
       await axios.post(
