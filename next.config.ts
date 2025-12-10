@@ -17,7 +17,8 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "https://ai-job-backend-fghs.onrender.com",
+        hostname: "https://uneven-blaire-freelancerai-c3a824dc.koyeb.app/",
+        port: "8000",
         pathname: "/**",
       },
       {
@@ -27,12 +28,14 @@ const nextConfig: NextConfig = {
       }, 
       {
         protocol: "https",
-        hostname: "https://ai-job-backend-fghs.onrender.com",
+        hostname: "https://uneven-blaire-freelancerai-c3a824dc.koyeb.app/",
+        port: "8000",
         pathname: "/**",
       },
        {
         protocol: "https",
-        hostname: "https://ai-job-backend-fghs.onrender.com",
+        hostname: "https://uneven-blaire-freelancerai-c3a824dc.koyeb.app/",
+        port: "8000",
         pathname: "/uploads/**",
       },
 
